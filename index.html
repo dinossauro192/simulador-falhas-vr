@@ -34,7 +34,15 @@
   #chipFault{top:12px;left:12px}
   #chipFault b{font-size:17px}
   #chipFault .num{font-family:ui-monospace,Menlo,Consolas,monospace}
-  #chipHint{bottom:12px;left:12px;font-size:13px;opacity:.92}
+  #chipHint{bottom:12px;left:12px;font-size:13px;opacity:.92;max-width:calc(100% - 184px)}
+  #movePad{position:absolute;right:12px;bottom:12px;display:grid;gap:4px;z-index:4;
+    grid-template-columns:repeat(3,44px);grid-template-rows:repeat(3,44px)}
+  #movePad button{min-height:44px;padding:0;border-radius:12px;font-size:19px;line-height:1;
+    background:var(--chip);color:var(--chip-ink);border-color:rgba(255,255,255,.28)}
+  #movePad button:active{background:var(--accent);color:#fff}
+  #movePad [data-move="fwd"]{grid-area:1/2} #movePad [data-move="left"]{grid-area:2/1}
+  #movePad [data-move="reset"]{grid-area:2/2;font-size:16px}
+  #movePad [data-move="right"]{grid-area:2/3} #movePad [data-move="back"]{grid-area:3/2}
   #vrBtn{position:absolute;top:12px;right:12px;background:var(--accent);border-color:var(--accent);
     color:#fff;font-size:16px;padding:12px 18px;border-radius:12px;box-shadow:0 4px 18px rgba(0,0,0,.45)}
   #errBox{position:absolute;inset:auto 12px 56px 12px;background:#5c1414;color:#fff;border-radius:10px;
@@ -51,8 +59,8 @@
   main{max-width:1240px;margin:0 auto;padding:16px;display:grid;gap:16px;
     grid-template-columns:minmax(300px,420px) 1fr;align-items:start}
   @media (max-width:860px){ main{grid-template-columns:1fr} #stage{height:56svh;min-height:340px} }
-  @media (max-width:640px){ #vrBtn{top:auto;bottom:64px;right:12px;font-size:14.5px;padding:10px 14px}
-    #chipFault{max-width:calc(100% - 24px)} #chipHint{max-width:62%} #errBox{bottom:118px} }
+  @media (max-width:640px){ #vrBtn{top:auto;bottom:164px;right:12px;font-size:14.5px;padding:10px 14px}
+    #chipFault{max-width:calc(100% - 24px)} #chipHint{max-width:calc(100% - 168px)} #errBox{bottom:220px} }
   section{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
   h2{margin:0 0 10px;font-size:18px}
   h3{margin:18px 0 8px;font-size:15px}
@@ -94,7 +102,14 @@
   <div class="chip" id="chipFault"><b id="chipName">Desbalanceamento</b><br>
     <span class="num" id="chipNums">1.800 rpm · 1X = 30 Hz</span></div>
   <button id="vrBtn" type="button">🥽 Entrar em VR</button>
-  <div class="chip" id="chipHint">Arraste para girar a vista · pinça ou roda do mouse para aproximar</div>
+  <div class="chip" id="chipHint">Arraste para girar a vista · WASD, setas ou os botões no canto para andar pela cena · pinça ou roda do mouse para aproximar</div>
+  <div id="movePad" role="group" aria-label="Andar pela cena">
+    <button type="button" data-move="fwd" aria-label="Andar para frente">↑</button>
+    <button type="button" data-move="left" aria-label="Andar para a esquerda">←</button>
+    <button type="button" data-move="reset" aria-label="Voltar à vista geral" title="Voltar à vista geral">⌂</button>
+    <button type="button" data-move="right" aria-label="Andar para a direita">→</button>
+    <button type="button" data-move="back" aria-label="Andar para trás">↓</button>
+  </div>
   <div id="errBox" role="alert"><button id="errClose" type="button" aria-label="Fechar aviso">×</button><span id="errText"></span><br><a class="btnlink breakout" href="" target="_top" hidden>Abrir fora da moldura e liberar o VR</a></div>
 </div>
 
@@ -135,6 +150,7 @@
       <button type="button" data-view="mancal">Perto do mancal</button>
       <button type="button" data-view="topo">De cima</button>
     </div>
+    <p class="muted">Andar pela cena fora do VR: <b>WASD</b> ou <b>setas</b> (ou segure os botões no canto da cena), <b>Q/E</b> desce/sobe o ponto de vista e <b>R</b> volta à vista geral. No Quest: <b>alavanca esquerda anda</b>, <b>alavanca direita vira</b>.</p>
     <div class="btnrow" style="margin-top:8px">
       <button type="button" id="corrBtn" aria-pressed="false">Aplicar massa de correção (verde)</button>
     </div>
@@ -190,8 +206,8 @@
         <li>No Quest, abra o <b>navegador do headset</b> (Meta Quest Browser) e abra o link desta página nele. Dentro do aplicativo do celular o VR não abre — tem que ser no navegador do Quest; Wi-Fi na mesma rede não é exigência, só internet.</li>
         <li>Se aparecer o botão <b>“Abrir fora da moldura”</b> acima, toque nele primeiro (a página recarrega sozinha, sem a moldura que bloqueia o VR). Se o navegador bloquear a saída, a página avisa na tela em vez de ficar muda — aí segure o botão até aparecer o menu do navegador do Quest e escolha abrir em nova aba.</li>
         <li>Toque em <b>“Entrar em VR”</b> e confirme a permissão se o Quest pedir.</li>
-        <li>Você nasce em pé em frente ao conjunto, em tamanho real. Ande ao redor (com cuidado com o limite do Guardian), abaixe-se perto do mancal e olhe pelo eixo para ver a órbita.</li>
-        <li>Para trocar a falha sem sair do VR: aponte o controle para o <b>painel flutuante</b> à sua esquerda e aperte o <b>gatilho</b>. Dá para mudar falha, gravidade, rotação e direção do sensor, e o espectro aparece no próprio painel.</li>
+        <li>Você nasce em pé em frente ao conjunto, em tamanho real. Para <b>se movimentar pela cena</b>: <b>alavanca esquerda</b> anda para onde você está olhando (empurre para os lados para deslizar de lado; segure o botão de pegada/grip do controle esquerdo para andar mais rápido) e <b>alavanca direita</b> para os lados vira você em passos de 30°. Também dá para andar de verdade dentro do Guardian e se abaixar perto do mancal. A locomoção não deixa você atravessar a máquina nem sair da sala.</li>
+        <li>Para trocar a falha sem sair do VR: aponte o controle para o <b>painel flutuante</b> e aperte o <b>gatilho</b>. Se você andou para longe do painel, aperte <b>X</b> (controle esquerdo) ou <b>A</b> (direito) que ele vem para perto de você; <b>Y</b> ou <b>B</b> traz você de volta ao ponto inicial, em frente ao conjunto.</li>
         <li>Para sair, aperte o botão Meta/Oculus do controle e feche a sessão.</li>
       </ol>
       <p class="muted">Se tocar em “Entrar em VR” e não entrar, a página mostra o erro exato na tela e na linha “Diagnóstico” acima. Tire uma foto dessa linha: ela diz se o problema é a moldura bloqueando a permissão de VR, falta de HTTPS ou recusa do headset.</p>
@@ -538,24 +554,27 @@ var faultKeys=['healthy','unbalance','misalign','looseness','bearing'];
 var faultShort={healthy:'Saudável',unbalance:'Desbalanceamento',misalign:'Desalinhamento',
   looseness:'Folga mecânica',bearing:'Rolamento (BPFO)'};
 faultKeys.forEach(function(k,i){
-  vrButton(faultShort[k],0,0.42-i*0.155,0.98,function(){ setFault(k); });
+  vrButton(faultShort[k],0,0.48-i*0.145,0.98,function(){ setFault(k); });
 });
-var btnSensor=vrButton('Sensor: RADIAL',-0.26,-0.42,0.52,function(){
+var btnSensor=vrButton('Sensor: RADIAL',-0.26,-0.27,0.52,function(){
   setSensor(state.sensor==='radial'?'axial':'radial'); });
-var btnPause=vrButton('⏸ Pausar',0.3,-0.42,0.4,function(){ setPaused(!state.paused); });
-vrButton('Gravidade −',-0.3,-0.57,0.44,function(){ setSeverity(state.severity-10); });
-vrButton('Gravidade +',0.3,-0.57,0.44,function(){ setSeverity(state.severity+10); });
-vrButton('Rotação −',-0.3,-0.72,0.44,function(){ setRpm(state.rpm-300); });
-vrButton('Rotação +',0.3,-0.72,0.44,function(){ setRpm(state.rpm+300); });
+var btnPause=vrButton('⏸ Pausar',0.3,-0.27,0.4,function(){ setPaused(!state.paused); });
+vrButton('Gravidade −',-0.3,-0.42,0.44,function(){ setSeverity(state.severity-10); });
+vrButton('Gravidade +',0.3,-0.42,0.44,function(){ setSeverity(state.severity+10); });
+vrButton('Rotação −',-0.3,-0.57,0.44,function(){ setRpm(state.rpm-300); });
+vrButton('Rotação +',0.3,-0.57,0.44,function(){ setRpm(state.rpm+300); });
+vrButton('⌂ Voltar ao início',0,-0.72,0.72,function(){ resetVrPosition(); });
 /* espectro no painel VR */
 var vrSpecCv=document.createElement('canvas'); vrSpecCv.width=640; vrSpecCv.height=300;
 var vrSpecTex=new THREE.CanvasTexture(vrSpecCv);
 var vrSpec=new THREE.Mesh(new THREE.PlaneGeometry(1.08,0.5),
   new THREE.MeshBasicMaterial({map:vrSpecTex}));
-vrSpec.position.set(0,-1.08,0.012); vrPanel.add(vrSpec);
+vrSpec.position.set(0,-1.04,0.012); vrPanel.add(vrSpec);
 var panelBg2=new THREE.Mesh(new THREE.PlaneGeometry(1.24,0.62),
   new THREE.MeshStandardMaterial({color:0x101c2a,roughness:0.6,metalness:0.2,transparent:true,opacity:0.96}));
-panelBg2.position.set(0,-1.08,-0.004); vrPanel.add(panelBg2);
+panelBg2.position.set(0,-1.04,-0.004); vrPanel.add(panelBg2);
+var vrMoveHint=label('Alavanca esquerda anda · direita vira · X traz o painel','#35b6dd',0.8);
+vrMoveHint.position.set(0,-1.44,0.02); vrPanel.add(vrMoveHint);
 
 /* Controles VR: raio + gatilho */
 var controllers=[];
@@ -565,6 +584,9 @@ var controllers=[];
     [new THREE.Vector3(0,0,0),new THREE.Vector3(0,0,-4)]),
     new THREE.LineBasicMaterial({color:0xf2c230,transparent:true,opacity:0.85}));
   ctrl.add(ray); rig.add(ctrl); controllers.push(ctrl);
+  ctrl.userData.prevButtons=[];
+  ctrl.addEventListener('connected',function(e){ ctrl.userData.inputSource=e.data; });
+  ctrl.addEventListener('disconnected',function(){ ctrl.userData.inputSource=null; });
   ctrl.addEventListener('selectstart',function(){
     var hit=pickVrButton(ctrl); if(hit) hit.action();
   });
@@ -578,15 +600,171 @@ function pickVrButton(ctrl){
   return hits.length?hits[0].object.userData.btn:null;
 }
 
+/* ---------- Movimentação dentro do VR ----------
+   Alavanca esquerda: anda em relação a para onde a cabeça olha
+   (grip esquerdo = mais rápido). Alavanca direita: vira em passos
+   de 30° em torno da cabeça (snap turn, confortável). X/A traz o
+   painel para perto; Y/B volta ao ponto inicial. A locomoção
+   respeita as paredes da sala e não atravessa a máquina. */
+var SPAWN={x:0.35,z:3.55,rot:0.06};
+var snapReady=true;
+function headWorldPos(){
+  rig.updateMatrixWorld(true);
+  var p=new THREE.Vector3(); camera.getWorldPosition(p); return p;
+}
+function headForward(){
+  rig.updateMatrixWorld(true);
+  var f=new THREE.Vector3(); camera.getWorldDirection(f); f.y=0;
+  if(f.lengthSq()<0.001) f.set(0,0,-1);
+  return f.normalize();
+}
+function summonPanel(){
+  var head=headWorldPos(), f=headForward();
+  var right=new THREE.Vector3(-f.z,0,f.x);
+  var pos=head.clone().addScaledVector(f,1.85).addScaledVector(right,-0.8);
+  pos.y=Math.max(1.25,Math.min(1.65,head.y-0.05));
+  vrPanel.position.copy(pos);
+  vrPanel.rotation.set(0,Math.atan2(head.x-pos.x,head.z-pos.z),0);
+  vrPanel.visible=true;
+}
+function resetVrPosition(){
+  rig.rotation.y=SPAWN.rot; rig.position.y=0;
+  var head=headWorldPos();
+  rig.position.x+=SPAWN.x-head.x; rig.position.z+=SPAWN.z-head.z;
+  summonPanel();
+}
+function keepHeadInRoom(){
+  var head=headWorldPos();
+  var cx=Math.max(-4.6,Math.min(4.6,head.x));
+  var cz=Math.max(-2.75,Math.min(5.2,head.z));
+  rig.position.x+=cx-head.x; rig.position.z+=cz-head.z; head.x=cx; head.z=cz;
+  /* caixa da máquina (base + motor + sensor axial), com folga p/ inspecionar de perto */
+  var minX=-3.15,maxX=2.75,minZ=-1.02,maxZ=1.02;
+  if(head.x>minX&&head.x<maxX&&head.z>minZ&&head.z<maxZ){
+    var pushes=[
+      {d:head.x-minX,x:minX-head.x,z:0},{d:maxX-head.x,x:maxX-head.x,z:0},
+      {d:head.z-minZ,x:0,z:minZ-head.z},{d:maxZ-head.z,x:0,z:maxZ-head.z}];
+    pushes.sort(function(a,b){return a.d-b.d;});
+    rig.position.x+=pushes[0].x; rig.position.z+=pushes[0].z;
+  }
+}
+function snapTurn(angle){
+  var head=headWorldPos();
+  var off=rig.position.clone().sub(head); off.y=0;
+  off.applyAxisAngle(new THREE.Vector3(0,1,0),angle);
+  rig.position.x=head.x+off.x; rig.position.z=head.z+off.z;
+  rig.rotation.y+=angle;
+}
+function stickAxes(ctrl){
+  var src=ctrl&&ctrl.userData.inputSource;
+  if(!src||!src.gamepad||!src.gamepad.axes) return null;
+  var a=src.gamepad.axes;
+  /* xr-standard (Quest): alavanca nos eixos 2 e 3 */
+  if(a.length>=4) return {x:a[2],y:a[3]};
+  if(a.length>=2) return {x:a[0],y:a[1]};
+  return null;
+}
+function deadZone(v){
+  var d=0.18, av=Math.abs(v);
+  if(av<d) return 0;
+  return (v<0?-1:1)*Math.min(1,(av-d)/(1-d));
+}
+function updateVrLocomotion(dt){
+  var left=null,rightCtrl=null;
+  controllers.forEach(function(c,i){
+    var h=c.userData.inputSource&&c.userData.inputSource.handedness;
+    if(h==='left'&&!left) left=c;
+    else if(h==='right'&&!rightCtrl) rightCtrl=c;
+  });
+  controllers.forEach(function(c,i){
+    if(c!==left&&c!==rightCtrl){
+      if(!left&&i===0) left=c; else if(!rightCtrl) rightCtrl=c;
+    }
+  });
+  /* botões X/A (4) e Y/B (5), na borda de subida */
+  controllers.forEach(function(c){
+    var src=c.userData.inputSource;
+    var btns=(src&&src.gamepad&&src.gamepad.buttons)||[];
+    [4,5].forEach(function(idx){
+      var pressed=!!(btns[idx]&&btns[idx].pressed);
+      if(pressed&&!c.userData.prevButtons[idx]){
+        if(idx===4) summonPanel(); else resetVrPosition();
+      }
+      c.userData.prevButtons[idx]=pressed;
+    });
+  });
+  var ax=stickAxes(left);
+  if(ax){
+    var mx=deadZone(ax.x), mz=deadZone(ax.y);
+    if(mx||mz){
+      var f=headForward(), r=new THREE.Vector3(-f.z,0,f.x);
+      var move=f.multiplyScalar(-mz).addScaledVector(r,mx);
+      if(move.length()>1) move.normalize();
+      var srcL=left.userData.inputSource;
+      var boost=!!(srcL&&srcL.gamepad&&srcL.gamepad.buttons[1]&&
+        srcL.gamepad.buttons[1].pressed);
+      rig.position.addScaledVector(move,(boost?2.7:1.5)*dt);
+      keepHeadInRoom();
+    }
+  }
+  var rax=stickAxes(rightCtrl);
+  var rx=rax?rax.x:0;
+  if(snapReady&&Math.abs(rx)>0.7){
+    snapTurn(rx>0?-Math.PI/6:Math.PI/6); /* empurrar p/ direita vira p/ direita */
+    snapReady=false;
+  }
+  if(Math.abs(rx)<0.35) snapReady=true;
+}
+
 /* ---------- Câmera fora do VR: arrastar / pinça / roda ---------- */
 var cam={az:0.72,el:0.32,dist:5.7,tx:-0.2,ty:1.05,tz:0,
   tAz:0.72,tEl:0.32,tDist:5.7,tTx:-0.2,tTy:1.05,tTz:0};
 function setView(name){
+  cam.tTz=0;
   if(name==='geral'){cam.tAz=0.72;cam.tEl=0.32;cam.tDist=(stage.clientWidth<640?8.4:5.7);cam.tTx=-0.2;cam.tTy=1.05;}
   if(name==='axial'){cam.tAz=Math.PI/2+0.12;cam.tEl=0.1;cam.tDist=5.2;cam.tTx=0.9;cam.tTy=1.1;}
   if(name==='mancal'){cam.tAz=0.95;cam.tEl=0.28;cam.tDist=2.5;cam.tTx=1.72;cam.tTy=1.12;}
   if(name==='topo'){cam.tAz=0.72;cam.tEl=1.25;cam.tDist=6.8;cam.tTx=-0.2;cam.tTy=0.8;}
 }
+/* andar pela cena fora do VR: move o ponto de vista em relação
+   à direção em que a câmera está olhando */
+var moveKeys={}, padHeld={};
+function moveDesktopBy(strafe,forward,amount){
+  var len=Math.hypot(strafe,forward); if(!len) return;
+  var fx=-Math.sin(cam.tAz), fz=-Math.cos(cam.tAz);
+  var rx=Math.cos(cam.tAz), rz=-Math.sin(cam.tAz);
+  cam.tTx=Math.max(-3.6,Math.min(3.6,cam.tTx+(fx*forward+rx*strafe)/len*amount));
+  cam.tTz=Math.max(-2.6,Math.min(3.8,cam.tTz+(fz*forward+rz*strafe)/len*amount));
+}
+window.addEventListener('keydown',function(e){
+  var k=(e.key||'').toLowerCase();
+  if(['w','a','s','d','q','e','arrowup','arrowdown','arrowleft','arrowright'].indexOf(k)<0){
+    if(k==='r'&&!e.repeat) setView('geral');
+    return;
+  }
+  if(k.indexOf('arrow')===0&&e.target&&e.target.tagName==='INPUT') return;
+  moveKeys[k]=true;
+  if(k.indexOf('arrow')===0) e.preventDefault();
+});
+window.addEventListener('keyup',function(e){
+  moveKeys[(e.key||'').toLowerCase()]=false;
+});
+window.addEventListener('blur',function(){ moveKeys={}; padHeld={}; });
+document.querySelectorAll('#movePad button').forEach(function(b){
+  var dir=b.dataset.move;
+  if(dir==='reset'){
+    b.addEventListener('click',function(){ setView('geral'); });
+    return;
+  }
+  var step={fwd:[0,1],back:[0,-1],left:[-1,0],right:[1,0]}[dir];
+  b.addEventListener('pointerdown',function(){ padHeld[dir]=performance.now(); });
+  b.addEventListener('pointerup',function(){
+    var t0=padHeld[dir]; delete padHeld[dir];
+    if(t0&&performance.now()-t0<260) moveDesktopBy(step[0],step[1],0.4);
+  });
+  b.addEventListener('pointercancel',function(){ delete padHeld[dir]; });
+  b.addEventListener('pointerleave',function(){ delete padHeld[dir]; });
+});
 var pointers={}, pinchD=0;
 stage.addEventListener('pointerdown',function(e){
   /* links e o aviso de erro ficam sobre a cena: capturar o ponteiro aqui
@@ -869,7 +1047,11 @@ vrBtn.addEventListener('click',function(){
   });
 });
 renderer.xr.addEventListener('sessionstart',function(){
-  rig.position.set(0.35,0,3.55); rig.rotation.y=0.06; vrPanel.visible=true;
+  /* a câmera local ainda guarda a posição do modo tela; zera para
+     o spawn e o painel nascerem em relação à cabeça de verdade */
+  camera.position.set(0,1.6,0); camera.quaternion.identity();
+  rig.position.set(SPAWN.x,0,SPAWN.z); rig.rotation.y=SPAWN.rot;
+  vrPanel.visible=true; summonPanel();
 });
 renderer.xr.addEventListener('sessionend',function(){
   rig.position.set(0,0,0); rig.rotation.y=0; vrPanel.visible=false;
@@ -937,7 +1119,14 @@ function animate(){
 
   /* câmera fora do VR */
   if(!renderer.xr.isPresenting){
-    ['az','el','dist','tx','ty'].forEach(function(k){
+    var ix=((moveKeys.d||moveKeys.arrowright||padHeld.right)?1:0)-
+           ((moveKeys.a||moveKeys.arrowleft||padHeld.left)?1:0);
+    var iz=((moveKeys.w||moveKeys.arrowup||padHeld.fwd)?1:0)-
+           ((moveKeys.s||moveKeys.arrowdown||padHeld.back)?1:0);
+    if(ix||iz) moveDesktopBy(ix,iz,1.9*dt);
+    if(moveKeys.e) cam.tTy=Math.min(2.4,cam.tTy+1.2*dt);
+    if(moveKeys.q) cam.tTy=Math.max(0.35,cam.tTy-1.2*dt);
+    ['az','el','dist','tx','ty','tz'].forEach(function(k){
       var t='t'+k.charAt(0).toUpperCase()+k.slice(1);
       cam[k]+=(cam[t]-cam[k])*Math.min(1,dt*6);
     });
@@ -947,6 +1136,7 @@ function animate(){
       cam.tz+cam.dist*Math.cos(cam.el)*Math.cos(cam.az));
     camera.lookAt(cam.tx,cam.ty,cam.tz);
   }else{
+    updateVrLocomotion(dt);
     /* destaque do botão sob o raio do controle */
     var hovered=null;
     controllers.forEach(function(c){ var h=pickVrButton(c); if(h) hovered=h; });
